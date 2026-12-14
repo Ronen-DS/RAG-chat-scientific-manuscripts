@@ -8,7 +8,7 @@ Everything runs on your own computer: free, no API key, and your papers never le
 ## What is a RAG?
 
 **RAG** stands for **Retrieval-Augmented Generation**. Instead of asking a language model a question
-from memory, we first **retrieve** the most relevant pieces of your papers, then let the model
+from memory, it first **retrieve** the most relevant pieces of your papers, then let the model
 **generate** an answer from those pieces only.
 
 - **R (Retrieval), steps 1 to 5:** small, fast models find the text that matches your question.
