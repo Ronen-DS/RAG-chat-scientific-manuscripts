@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="580" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#212529">How the RAG works</text>
+
+  <!-- ===== Lane 1: Indexing ===== -->
+  <rect x="20" y="66" width="1160" height="196" rx="16" fill="#EDF2FF" stroke="#BAC8FF"/>
+  <text x="40" y="94" font-size="16" font-weight="bold" fill="#364FC7">INDEXING · runs once for each new or changed paper</text>
+  <text x="1160" y="94" text-anchor="end" font-size="14" fill="#364FC7" font-family="Consolas, monospace">python step4_store.py</text>
+
+  <!-- Your PDFs -->
+  <rect x="40" y="116" width="180" height="120" rx="12" fill="#FFE8CC" stroke="#F08C00" stroke-width="2"/>
+  <text x="130" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#D9480F">Your papers</text>
+  <text x="130" y="180" text-anchor="middle" font-size="14" fill="#495057">PDF files in</text>
+  <text x="130" y="200" text-anchor="middle" font-size="13" fill="#495057" font-family="Consolas, monospace">scientific_pdf_files/</text>
+
+  <!-- 1 Extract -->
+  <rect x="270" y="116" width="180" height="120" rx="12" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="2"/>
+  <text x="360" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#1864AB">1 · Extract</text>
+  <text x="360" y="180" text-anchor="middle" font-size="14" fill="#495057">text, page by page</text>
+  <text x="360" y="200" text-anchor="middle" font-size="13" fill="#495057">PyMuPDF</text>
+
+  <!-- 2 Chunk -->
+  <rect x="500" y="116" width="180" height="120" rx="12" fill="#C3FAE8" stroke="#0CA678" stroke-width="2"/>
+  <text x="590" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#087F5B">2 · Chunk</text>
+  <text x="590" y="180" text-anchor="middle" font-size="14" fill="#495057">150-word pieces</text>
+  <text x="590" y="200" text-anchor="middle" font-size="14" fill="#495057">30-word overlap</text>
+
+  <!-- 3 Embed -->
+  <rect x="730" y="116" width="180" height="120" rx="12" fill="#E5DBFF" stroke="#7048E8" stroke-width="2"/>
+  <text x="820" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#5F3DC4">3 · Embed</text>
+  <text x="820" y="180" text-anchor="middle" font-size="14" fill="#495057">meaning → numbers</text>
+  <text x="820" y="200" text-anchor="middle" font-size="13" fill="#495057">bge-small-en-v1.5</text>
+
+  <!-- 4 Store -->
+  <rect x="960" y="116" width="180" height="120" rx="12" fill="#FFDEEB" stroke="#D6336C" stroke-width="2"/>
+  <text x="1050" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#A61E4D">4 · Store</text>
+  <text x="1050" y="180" text-anchor="middle" font-size="14" fill="#495057">Chroma database</text>
+  <text x="1050" y="200" text-anchor="middle" font-size="13" fill="#495057" font-family="Consolas, monospace">rag_database/</text>
+
+  <!-- Lane 1 arrows (line + triangle head) -->
+  <line x1="222" y1="176" x2="258" y2="176" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="256,169 268,176 256,183" fill="#495057"/>
+  <line x1="452" y1="176" x2="488" y2="176" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="486,169 498,176 486,183" fill="#495057"/>
+  <line x1="682" y1="176" x2="718" y2="176" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="716,169 728,176 716,183" fill="#495057"/>
+  <line x1="912" y1="176" x2="948" y2="176" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="946,169 958,176 946,183" fill="#495057"/>
+
+  <!-- ===== Lane 2: Asking ===== -->
+  <rect x="20" y="300" width="1160" height="262" rx="16" fill="#FFF4E6" stroke="#FFD8A8"/>
+
+  <!-- Database search link: Store down to Retrieve (drawn after lane 2 so it stays on top) -->
+  <path d="M 1050 238 L 1050 282 L 385 282 L 385 336" fill="none" stroke="#D6336C" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <polygon points="378,334 385,346 392,334" fill="#D6336C"/>
+  <rect x="640" y="270" width="160" height="24" rx="12" fill="#FFFFFF" stroke="#D6336C"/>
+  <text x="720" y="287" text-anchor="middle" font-size="13" fill="#A61E4D">search the stored chunks</text>
+  <text x="40" y="328" font-size="16" font-weight="bold" fill="#D9480F">ASKING · runs for every question</text>
+  <text x="1160" y="328" text-anchor="end" font-size="14" fill="#D9480F" font-family="Consolas, monospace">python step6_answer.py --k 20</text>
+
+  <!-- Question -->
+  <rect x="40" y="348" width="180" height="130" rx="12" fill="#FFF3BF" stroke="#F59F00" stroke-width="2"/>
+  <text x="130" y="386" text-anchor="middle" font-size="18" font-weight="bold" fill="#E67700">Your question</text>
+  <text x="130" y="414" text-anchor="middle" font-size="14" font-style="italic" fill="#495057">“Which omics data</text>
+  <text x="130" y="434" text-anchor="middle" font-size="14" font-style="italic" fill="#495057">were analyzed?”</text>
+
+  <!-- 5 Retrieve -->
+  <rect x="270" y="348" width="230" height="130" rx="12" fill="#D3F9D8" stroke="#37B24D" stroke-width="2"/>
+  <text x="385" y="386" text-anchor="middle" font-size="18" font-weight="bold" fill="#2B8A3E">5 · Retrieve</text>
+  <text x="385" y="414" text-anchor="middle" font-size="14" fill="#495057">embed the question, find</text>
+  <text x="385" y="434" text-anchor="middle" font-size="14" fill="#495057">the K closest chunks</text>
+  <rect x="330" y="446" width="110" height="24" rx="12" fill="#2B8A3E"/>
+  <text x="385" y="463" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">K = 20 (--k)</text>
+
+  <!-- 6 Answer -->
+  <rect x="550" y="348" width="260" height="130" rx="12" fill="#FFE3E3" stroke="#F03E3E" stroke-width="2"/>
+  <text x="680" y="386" text-anchor="middle" font-size="18" font-weight="bold" fill="#C92A2A">6 · Answer</text>
+  <text x="680" y="414" text-anchor="middle" font-size="14" fill="#495057">a local language model reads</text>
+  <text x="680" y="434" text-anchor="middle" font-size="14" fill="#495057">the K chunks and writes</text>
+  <text x="680" y="458" text-anchor="middle" font-size="13" fill="#495057">qwen3:4b-instruct · Ollama</text>
+
+  <!-- Output -->
+  <rect x="860" y="348" width="280" height="130" rx="12" fill="#F1F3F5" stroke="#495057" stroke-width="2"/>
+  <text x="1000" y="386" text-anchor="middle" font-size="18" font-weight="bold" fill="#212529">Answer</text>
+  <text x="1000" y="414" text-anchor="middle" font-size="14" fill="#495057">written only from the</text>
+  <text x="1000" y="434" text-anchor="middle" font-size="14" fill="#495057">retrieved chunks</text>
+  <text x="1000" y="458" text-anchor="middle" font-size="13" fill="#495057" font-family="Consolas, monospace">answers/</text>
+
+  <!-- Lane 2 arrows -->
+  <line x1="222" y1="413" x2="258" y2="413" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="256,406 268,413 256,420" fill="#495057"/>
+  <line x1="502" y1="413" x2="538" y2="413" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="536,406 548,413 536,420" fill="#495057"/>
+  <line x1="812" y1="413" x2="848" y2="413" stroke="#495057" stroke-width="2.5"/>
+  <polygon points="846,406 858,413 846,420" fill="#495057"/>
+
+  <!-- R and G labels -->
+  <rect x="270" y="500" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#37B24D"/>
+  <text x="385" y="518" text-anchor="middle" font-size="14" font-weight="bold" fill="#2B8A3E">R · Retrieval</text>
+  <text x="385" y="536" text-anchor="middle" font-size="12" fill="#495057">small, fast models find the text</text>
+  <rect x="550" y="500" width="260" height="44" rx="10" fill="#FFFFFF" stroke="#F03E3E"/>
+  <text x="680" y="518" text-anchor="middle" font-size="14" font-weight="bold" fill="#C92A2A">G · Generation</text>
+  <text x="680" y="536" text-anchor="middle" font-size="12" fill="#495057">a larger model writes the answer</text>
+  <rect x="860" y="500" width="280" height="44" rx="10" fill="#FFFFFF" stroke="#495057"/>
+  <text x="1000" y="518" text-anchor="middle" font-size="14" font-weight="bold" fill="#212529">100% local and free</text>
+  <text x="1000" y="536" text-anchor="middle" font-size="12" fill="#495057">no API key, papers never leave your PC</text>
+</svg>

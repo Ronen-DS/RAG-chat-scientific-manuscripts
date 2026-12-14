@@ -1,0 +1,16 @@
+# Python environment and cache (each user creates their own)
+.venv/
+__pycache__/
+*.pyc
+
+# Your papers: published PDFs are usually copyrighted, so never upload them.
+# Only the folder's README.md is shared.
+scientific_pdf_files/*
+!scientific_pdf_files/README.md
+
+# The database is built from your papers (it holds their text), so it stays local too
+rag_database/
+
+# Answers generated on your computer, and personal experiment scripts
+answers/
+scratch/
