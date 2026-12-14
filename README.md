@@ -1,4 +1,4 @@
-# Chat with your scientific papers: a local RAG
+# Chat with your scientific manuscripts: a local RAG
 
 Ask questions about a folder of scientific PDFs and get answers written **only from those papers**.
 Everything runs on your own computer: free, no API key, and your papers never leave your machine.
