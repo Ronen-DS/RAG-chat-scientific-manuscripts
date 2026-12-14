@@ -145,9 +145,7 @@ Used only to *sort* the chunks, reranking made the answer **lose** two papers, b
 model paid most attention to the chunks it read first. So reranking was dropped from step 6.
 The functions remain in `step5_retrieve.py` for experimenting.
 
-**3. Retrieval was not the weakest link: generation was.** Given 50 chunks, `qwen3:8b` copied the same
-list under three different papers, attributed methods to the wrong paper, and cited nothing.
-One answer took tens of minutes on a laptop CPU, and the second run was stopped for lack of memory.
+**3. Retrieval was not the weakest link: generation was.** 
 
 **4. Check which model version you download.** Ollama's plain `qwen3:4b` is a "thinking" model: about
 85% of its output was hidden reasoning. Switching to `qwen3:4b-instruct`, which answers directly:
